@@ -221,12 +221,13 @@
 <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-md">
 <div>
 <h1 class="font-headline-md text-headline-md text-on-surface tracking-tight">Quản lý cơ sở &amp; sân bãi</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Chức năng chỉnh sửa và xóa cơ sở/sân chưa thể sử dụng.</p>
 <p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5" id="facilitiesStatus" role="status" aria-live="polite">Giám sát hệ thống cụm sân, thiết lập tiện ích, trạng thái hoạt động và cấu hình chi tiết theo khu vực.</p>
 </div>
 <div class="flex items-center gap-space-sm flex-wrap">
-<button class="px-space-md py-2.5 rounded-xl bg-primary hover:bg-primary-container text-on-primary font-label-md text-label-md flex items-center gap-2 shadow-sm transition-all cursor-pointer" id="open-drawer-btn" type="button">
+<button class="px-space-md py-2.5 rounded-xl bg-primary hover:bg-primary-container text-on-primary font-label-md text-label-md flex items-center gap-2 shadow-sm transition-all cursor-pointer" id="open-drawer-btn" type="button" disabled aria-disabled="true">
 <span class="material-symbols-outlined text-[20px]">add_circle</span>
-<span>Thêm cơ sở / Sân mới</span>
+<span>Thêm cơ sở / Sân mới <span class="admin-mockup-soon">Sắp có</span></span>
 </button>
 <button class="admin-export-btn bg-surface-container-high text-on-surface font-label-md text-label-md hover:bg-surface-variant transition-all" id="facilitiesExport" type="button" aria-label="Xuất báo cáo Excel">
 <svg class="admin-export-btn__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4"/></svg>
@@ -374,13 +375,13 @@
 </td>
 <td class="py-4 px-space-md text-right">
 <div class="flex items-center justify-end gap-1">
-<button class="w-8 h-8 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface flex items-center justify-center transition-all" title="Chỉnh sửa chi tiết" type="button">
+<button class="w-8 h-8 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface flex items-center justify-center transition-all" title="Chưa thể chỉnh sửa / xóa được" aria-label="Chưa thể chỉnh sửa / xóa được" type="button" disabled aria-disabled="true">
 <span class="material-symbols-outlined text-[18px]">edit</span>
 </button>
 <button class="w-8 h-8 rounded-lg bg-surface-container hover:bg-surface-container-high text-primary flex items-center justify-center transition-all" title="Xem sơ đồ khung giờ &amp; bảng giá" type="button">
 <span class="material-symbols-outlined text-[18px]">calendar_view_week</span>
 </button>
-<button class="w-8 h-8 rounded-lg bg-surface-container hover:bg-error-container text-error flex items-center justify-center transition-all" title="Xóa cơ sở" type="button">
+<button class="w-8 h-8 rounded-lg bg-surface-container hover:bg-error-container text-error flex items-center justify-center transition-all" title="Chưa thể chỉnh sửa / xóa được" aria-label="Chưa thể chỉnh sửa / xóa được" type="button" disabled aria-disabled="true">
 <span class="material-symbols-outlined text-[18px]">delete</span>
 </button>
 </div>
@@ -431,13 +432,13 @@
 </td>
 <td class="py-4 px-space-md text-right">
 <div class="flex items-center justify-end gap-1">
-<button class="w-8 h-8 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface flex items-center justify-center transition-all" title="Chỉnh sửa chi tiết" type="button">
+<button class="w-8 h-8 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface flex items-center justify-center transition-all" title="Chưa thể chỉnh sửa / xóa được" aria-label="Chưa thể chỉnh sửa / xóa được" type="button" disabled aria-disabled="true">
 <span class="material-symbols-outlined text-[18px]">edit</span>
 </button>
 <button class="w-8 h-8 rounded-lg bg-surface-container hover:bg-surface-container-high text-primary flex items-center justify-center transition-all" title="Xem sơ đồ khung giờ &amp; bảng giá" type="button">
 <span class="material-symbols-outlined text-[18px]">calendar_view_week</span>
 </button>
-<button class="w-8 h-8 rounded-lg bg-surface-container hover:bg-error-container text-error flex items-center justify-center transition-all" title="Xóa cơ sở" type="button">
+<button class="w-8 h-8 rounded-lg bg-surface-container hover:bg-error-container text-error flex items-center justify-center transition-all" title="Chưa thể chỉnh sửa / xóa được" aria-label="Chưa thể chỉnh sửa / xóa được" type="button" disabled aria-disabled="true">
 <span class="material-symbols-outlined text-[18px]">delete</span>
 </button>
 </div>
@@ -488,13 +489,13 @@
 </td>
 <td class="py-4 px-space-md text-right">
 <div class="flex items-center justify-end gap-1">
-<button class="w-8 h-8 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface flex items-center justify-center transition-all" title="Chỉnh sửa chi tiết" type="button">
+<button class="w-8 h-8 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface flex items-center justify-center transition-all" title="Chưa thể chỉnh sửa / xóa được" aria-label="Chưa thể chỉnh sửa / xóa được" type="button" disabled aria-disabled="true">
 <span class="material-symbols-outlined text-[18px]">edit</span>
 </button>
 <button class="w-8 h-8 rounded-lg bg-surface-container hover:bg-surface-container-high text-primary flex items-center justify-center transition-all" title="Xem sơ đồ khung giờ &amp; bảng giá" type="button">
 <span class="material-symbols-outlined text-[18px]">calendar_view_week</span>
 </button>
-<button class="w-8 h-8 rounded-lg bg-surface-container hover:bg-error-container text-error flex items-center justify-center transition-all" title="Xóa cơ sở" type="button">
+<button class="w-8 h-8 rounded-lg bg-surface-container hover:bg-error-container text-error flex items-center justify-center transition-all" title="Chưa thể chỉnh sửa / xóa được" aria-label="Chưa thể chỉnh sửa / xóa được" type="button" disabled aria-disabled="true">
 <span class="material-symbols-outlined text-[18px]">delete</span>
 </button>
 </div>
@@ -545,13 +546,13 @@
 </td>
 <td class="py-4 px-space-md text-right">
 <div class="flex items-center justify-end gap-1">
-<button class="w-8 h-8 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface flex items-center justify-center transition-all" title="Chỉnh sửa chi tiết" type="button">
+<button class="w-8 h-8 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface flex items-center justify-center transition-all" title="Chưa thể chỉnh sửa / xóa được" aria-label="Chưa thể chỉnh sửa / xóa được" type="button" disabled aria-disabled="true">
 <span class="material-symbols-outlined text-[18px]">edit</span>
 </button>
 <button class="w-8 h-8 rounded-lg bg-surface-container hover:bg-surface-container-high text-primary flex items-center justify-center transition-all" title="Xem sơ đồ khung giờ &amp; bảng giá" type="button">
 <span class="material-symbols-outlined text-[18px]">calendar_view_week</span>
 </button>
-<button class="w-8 h-8 rounded-lg bg-surface-container hover:bg-error-container text-error flex items-center justify-center transition-all" title="Xóa cơ sở" type="button">
+<button class="w-8 h-8 rounded-lg bg-surface-container hover:bg-error-container text-error flex items-center justify-center transition-all" title="Chưa thể chỉnh sửa / xóa được" aria-label="Chưa thể chỉnh sửa / xóa được" type="button" disabled aria-disabled="true">
 <span class="material-symbols-outlined text-[18px]">delete</span>
 </button>
 </div>

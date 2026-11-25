@@ -188,7 +188,7 @@ test('facility filters retain search, district, and status with balanced widths'
   assert.doesNotMatch(page, /sport_type.*filter|filter.*sport_type/i);
 });
 
-test('facility summary, table order, statuses, and actions use live admin data', () => {
+test('facility summary, table order, statuses, and disabled actions use live admin data', () => {
   const tableHead = html.match(/<thead>[\s\S]*?<\/thead>/)?.[0] || '';
   assert.match(page, /renderSummary\(\{/);
   assert.match(page, /result\.summary\.avg_fill_rate_percent/);
@@ -204,7 +204,25 @@ test('facility summary, table order, statuses, and actions use live admin data',
   assert.match(html, /data-admin-facility-fill-rate/);
   assert.match(html, /Tạm khóa/);
   assert.doesNotMatch(tableHead, /Môn thể thao|Đơn giá TB/);
-  assert.match(page, /Xóa cơ sở/);
+  const addButton = html.match(/<button\b[^>]*id="open-drawer-btn"[^>]*>[\s\S]*?<\/button>/)?.[0] || '';
+  assert.match(addButton, /disabled/);
+  assert.match(addButton, /aria-disabled="true"/);
+  assert.match(addButton, /class="admin-mockup-soon">Sắp có<\/span>/);
+  assert.match(html, /Chức năng chỉnh sửa và xóa cơ sở\/sân chưa thể sử dụng\./);
+  const staticActionButtons = html.match(/<button\b[^>]*title="Chưa thể chỉnh sửa \/ xóa được"[^>]*>/g) || [];
+  assert.equal(staticActionButtons.length, 8);
+  for (const button of staticActionButtons) {
+    assert.match(button, /disabled/);
+    assert.match(button, /aria-disabled="true"/);
+    assert.match(button, /aria-label="Chưa thể chỉnh sửa \/ xóa được"/);
+  }
+  assert.equal((page.match(/edit\.disabled = true;/g) || []).length, 2);
+  assert.equal((page.match(/remove\.disabled = true;/g) || []).length, 2);
+  assert.equal((page.match(/setAttribute\('aria-disabled', 'true'\)/g) || []).length, 4);
+  assert.doesNotMatch(page, /edit\.addEventListener\('click', \(\) => openFacilityDialog/);
+  assert.doesNotMatch(page, /remove\.addEventListener\('click', \(\) => deleteFacility/);
+  assert.doesNotMatch(page, /open-drawer-btn'\)\?\.addEventListener/);
+  assert.match(page, /Chưa thể chỉnh sửa \/ xóa được/);
   assert.match(page, /SportBookingIcons\.createIcon\('delete'/);
   assert.match(page, /expected_updated_at: facility\.updated_at/);
   assert.match(page, /function confirmStatusChange/);
